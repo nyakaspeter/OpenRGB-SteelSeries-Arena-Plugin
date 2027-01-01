@@ -11,14 +11,15 @@ jobs:
         arch: [x64, x86]
     steps:
       - uses: actions/checkout@v4
-      - uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: ${{ matrix.arch }}
       - uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.3'
           arch: win64_msvc2022_64
           cache: true
+      # Install the host tools before selecting the x86 target compiler.
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{ matrix.arch }}
       - run: ./dependencies.ps1
       - run: build.cmd
         if: matrix.arch == 'x64'
