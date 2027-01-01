@@ -190,13 +190,26 @@ int main(int argc, char** argv)
                 QThread::msleep(1300);
                 auto output = read();
                 CHECK(output.right(64) == QByteArray::fromHex("0609") + QByteArray(62, 0));
-                CHECK(output.right(128).mid(5,3) == QByteArray::fromHex("020e06"));
+                CHECK(output.right(128).mid(5,3) == QByteArray::fromHex("021106"));
                 int saves = 0;
                 for(int pos = 1; pos < output.size(); pos += 64) saves += output[pos] == 9;
                 CHECK(saves == 3); // two profiles, one debounced hardware edit
 
-                c->SetActiveMode(arena::ColorShift);
-                Await([&] { return reports.size() > output.size(); });
+                // OpenRGB's slider reapplies the active mode on each edit.
+                constexpr int delays[] = {30,27,24,20,17,14,11,7,4,1};
+                for(auto mode : {arena::Breathe, arena::ColorShift})
+                {
+                    for(int speed = 1; speed <= 10; ++speed)
+                    {
+                        c->SetModeSpeed(mode, speed);
+                        c->SetActiveMode(mode);
+                        if(mode == arena::Breathe) c->UpdateLEDs();
+                        Await([&] { return reports.size() == output.size() + 64; });
+                        output = read();
+                        for(int offset : {6,12,18,24})
+                            CHECK(output.right(64)[offset] == delays[speed-1]);
+                    }
+                }
                 plugin->OnProfileAboutToLoad();
                 c->SetCustomMode();
                 c->SetAllColors(0);

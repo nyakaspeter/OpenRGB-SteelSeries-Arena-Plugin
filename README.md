@@ -43,6 +43,8 @@ Click **Save** below Lighting timeout to apply only the settings you edited. Nei
 | Audio Visualizer | Speaker-driven effect | Automatic |
 | Off | All zones dark | Automatic |
 
+For Breathe and ColorShift, speed 1 is slowest and 10 is fastest. The steps can look uneven. To keep the same animation rate in a profile saved with the original reversed slider, set its speed to 11 minus the previous value and save the profile. Static colors are unaffected.
+
 Use **Apply Colors** when OpenRGB enables it. A changed hardware setting previews immediately after OpenRGB applies it. Leave it selected for at least one second before unplugging or switching to Direct. OpenRGB's “Saved To Device” label describes the mode. Look for “Onboard save accepted” in the log to confirm USB completion. A timeout index of -1 means no timeout change. Selecting Direct cancels pending saves, including when Effects or Lights Off takes control. OpenRGB callbacks cannot identify the caller, so any software explicitly editing hardware modes can trigger saves.
 
 **Settings → SteelSeries Arena → Lighting timeout** offers Never, 10 seconds, and 1, 5, 10, 15, 30 or 60 minutes. The virtual controller API strips the device editor configuration flag. The dropdown starts at **Unchanged**. Select a timeout and click **Save** to submit it. The plugin neither reads back the timeout nor stores it in OpenRGB settings. In Direct, a timeout change waits in memory for the next hardware mode selection in this session. This avoids saving an effect frame or a temporary blackout. Timeout is per device and excluded from profiles.

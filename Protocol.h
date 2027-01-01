@@ -44,12 +44,14 @@ inline Report EncodeStatic(const Colors& colors, unsigned int level)
     return data;
 }
 
-// Arena 7 GG captures. The speed slider uses a non-linear byte mapping.
+// The captured animation byte acts as a delay. OpenRGB speed 10 is fastest.
 enum Mode : unsigned int { Direct, Off, Static, Breathe, ColorShift, Visualizer };
 
 inline Report Hardware(const Colors& colors, Mode effect, unsigned int speed, unsigned int brightness)
 {
-    constexpr uint8_t speeds[] = {1, 4, 7, 11, 14, 17, 20, 24, 27, 30};
+    constexpr uint8_t delays[] = {30, 27, 24, 20, 17, 14, 11, 7, 4, 1};
+    const uint8_t delay = (effect == Breathe || effect == ColorShift)
+                        ? delays[std::clamp(speed, 1u, 10u) - 1] : 30;
     Report data{6, 0xA1};
     for(size_t i = 0; i < colors.size(); ++i)
     {
@@ -58,7 +60,7 @@ inline Report Hardware(const Colors& colors, Mode effect, unsigned int speed, un
         data[offset + 1] = colors[i].green;
         data[offset + 2] = colors[i].blue;
         data[offset + 3] = static_cast<uint8_t>(effect - Off);
-        data[offset + 4] = speeds[std::clamp(speed, 1u, 10u) - 1];
+        data[offset + 4] = delay;
         data[offset + 5] = static_cast<uint8_t>(std::clamp(brightness, 1u, MaxLevel));
     }
     data[26] = 15;

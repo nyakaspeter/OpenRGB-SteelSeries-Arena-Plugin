@@ -41,7 +41,7 @@ int main()
             for(int j : {5,11,17,23})
             {
                 frame[j] = effect - 1;
-                frame[j+1] = speeds[i];
+                frame[j+1] = (effect == arena::Breathe || effect == arena::ColorShift) ? speeds[9-i] : 30;
             }
             assert(arena::Hardware(colors, effect, i+1, 7) == frame);
         }

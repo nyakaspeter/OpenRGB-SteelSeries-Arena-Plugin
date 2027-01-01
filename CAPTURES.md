@@ -51,6 +51,7 @@ GG used setup bytes `21 09 06 02 04 00 40 00` and 64-byte output reports through
 * `06 A1` carries four six-byte blocks of R, G, B, mode, speed, brightness followed by `0F`. Individual red, green, blue and white edits confirmed left base, left rear, right base and right rear in order. Even single-zone edits transmitted all four blocks.
 * Mode values 0 through 4 correspond to Off, Single color, Breathe, ColorShift and Audio visualizer. Off retained RGB and brightness. GG exposed brightness 1 through 10 and sent those values unchanged.
 * Both animations used decimal speed bytes 1, 4, 7, 11, 14, 17, 20, 24, 27 and 30 for UI speeds 1 through 10 respectively.
+  The Arena 7 owner observed faster animation at the low end for both modes. OpenRGB maps increasing speed to decreasing bytes. A live A0 query after each of the 20 temporary A1 writes returned the requested mode and byte for every zone. This confirms readback, not animation timing. Static orange was restored without a save.
 * `06 8F` takes one index from 0 through 7 for Never, 10 seconds, 1 minute, 5 minutes, 10 minutes, 15 minutes, 30 minutes and 60 minutes respectively.
 
 ### Save observations
