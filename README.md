@@ -1,6 +1,6 @@
-# openrgb-steelseries-arena
+# OpenRGB-SteelSeries-Arena-Plugin
 
-[Download the latest Windows x64 release](https://github.com/nyakaspeter/openrgb-steelseries-arena/releases/latest) · [Installation](#install) · [Build and test](#build-and-test)
+[Download the latest Windows x64 release](https://github.com/nyakaspeter/OpenRGB-SteelSeries-Arena-Plugin/releases/latest) · [Installation](#install) · [Build and test](#build-and-test)
 
 Version 0.5.1 for **OpenRGB 1.1 Windows x64** (8e16de2, plugin API 5, Qt 6.8.3 MSVC). Targeted at the [official release](https://openrgb.org/releases.html) and Effects Plugin release 1.1. Other OpenRGB versions, Qt 5 builds, Linux and macOS are untested and unsupported. Install **OpenRGBSteelSeriesArena.dll** once. It detects Arena 7 (1038:1A00) and Arena 9 (1038:1A05) independently and creates a separate controller for each connected model.
 
