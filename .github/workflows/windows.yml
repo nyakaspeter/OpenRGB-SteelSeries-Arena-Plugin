@@ -1,15 +1,19 @@
-name: Windows x64
+name: Windows
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   build:
     runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, x86]
     steps:
       - uses: actions/checkout@v4
       - uses: ilammy/msvc-dev-cmd@v1
         with:
-          arch: x64
+          arch: ${{ matrix.arch }}
       - uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.3'
@@ -17,11 +21,21 @@ jobs:
           cache: true
       - run: ./dependencies.ps1
       - run: build.cmd
+        if: matrix.arch == 'x64'
         shell: cmd
       - run: ./package.ps1
+        if: matrix.arch == 'x64'
+      - run: ./tools/build-x86.ps1
+        if: matrix.arch == 'x86'
+      - name: Stage plugin
+        shell: pwsh
+        run: |
+          $arch = '${{ matrix.arch }}'
+          $dir = if ($arch -eq 'x86') { 'build/x86' } else { 'build' }
+          Copy-Item "$dir/OpenRGBSteelSeriesArena.dll" "OpenRGBSteelSeriesArena-Windows-$arch-Qt6.dll"
       - uses: actions/upload-artifact@v4
         with:
-          name: SteelSeries-Arena-OpenRGB-1.1-win64
-          path: dist/openrgb-steelseries-arena-*.zip
+          name: SteelSeries-Arena-OpenRGB-1.1-${{ matrix.arch }}
+          path: OpenRGBSteelSeriesArena-Windows-*.dll
           if-no-files-found: error
 

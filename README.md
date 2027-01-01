@@ -4,11 +4,11 @@ SteelSeries Arena adds the Arena 7 and Arena 9 speakers to OpenRGB. Control four
 
 ## Compatibility
 
-- Windows x64 with [OpenRGB 1.1](https://openrgb.org/releases.html) (8e16de2, Plugin API 5, Qt 6.8.3 MSVC)
+- Windows x64 and x86 with [OpenRGB 1.1](https://openrgb.org/releases.html) (8e16de2, Plugin API 5, Qt 6.8.3 MSVC)
 - OpenRGB Effects Plugin 1.1 for software effects
 - One Arena 7 (1038:1A00) and one Arena 9 (1038:1A05) per installation
 
-The Windows DLL cannot run on Linux, macOS, 32-bit OpenRGB or Qt 5. Other OpenRGB versions are untested.
+The Windows DLL cannot run on Linux, macOS or Qt 5. Other OpenRGB versions are untested.
 
 Arena 9 support has not been tested on physical hardware.
 
@@ -16,7 +16,7 @@ See [capture analysis](CAPTURES.md) for packet evidence, limitations and the onb
 
 ## Install
 
-1. Download [OpenRGBSteelSeriesArena-Windows-x64-Qt6.dll](https://github.com/nyakaspeter/OpenRGB-SteelSeries-Arena-Plugin/releases/latest/download/OpenRGBSteelSeriesArena-Windows-x64-Qt6.dll) from the [latest release](https://github.com/nyakaspeter/OpenRGB-SteelSeries-Arena-Plugin/releases/latest). Remove any earlier Arena plugin DLLs before installing the new one.
+1. Choose **Windows-x64-Qt6** for 64-bit OpenRGB or **Windows-x86-Qt6** for 32-bit OpenRGB from the [latest release](https://github.com/nyakaspeter/OpenRGB-SteelSeries-Arena-Plugin/releases/latest). Remove any earlier Arena plugin DLLs before installing the new one.
 2. In OpenRGB, open **Settings → Plugins → Install Plugin**, select the downloaded DLL and enable **SteelSeries Arena**. Restart OpenRGB if prompted. The DLL is unsigned.
 3. Connect the speakers over USB. No GG, SDK server, extra HID DLL, driver replacement or helper program is required. Close any other app controlling the speaker lights during testing.
 4. In **Devices → SteelSeries Arena 7** or **SteelSeries Arena 9**, choose **Direct** and set brightness above zero. Select a zone and apply a color. **Off** blanks all four lights. Switch back to Direct to resume.
@@ -89,7 +89,7 @@ Arena 9 requires USB interface 4 and usage page FFC0. Its Direct mode uses 06 A7
 
 ## Build and test
 
-Use an x64 MSVC developer command prompt with Desktop development with C++, Windows SDK, Git, PowerShell and Qt 6.8.3 msvc2022_64. CI uses Visual Studio 2022. The local binary was built with MSVC 14.52. Install a current x64 Visual C++ runtime if needed.
+Use an x64 MSVC developer command prompt with Desktop development with C++, Windows SDK, Git, PowerShell and Qt 6.8.3 msvc2022_64. CI uses Visual Studio 2022. The release binaries were built with MSVC 14.52. Install a Visual C++ runtime matching the OpenRGB architecture if needed.
 
 ```bat
 set "PATH=C:\Qt\6.8.3\msvc2022_64\bin;%PATH%"
@@ -98,9 +98,21 @@ build.cmd
 powershell -NoProfile -File package.ps1
 ```
 
-From the bundled source.zip skip dependencies.ps1. The archive includes the required upstream files. For a checkout, dependencies.ps1 fetches and verifies the pinned OpenRGB and HIDAPI revisions. Start with a fresh build directory after changing compilers. The production DLL is build/OpenRGBSteelSeriesArena.dll. The distribution is under dist/. Never install TestArena.dll.
+dependencies.ps1 fetches and verifies the pinned OpenRGB and HIDAPI revisions. Start with a fresh build directory after changing compilers. The production DLL is build/OpenRGBSteelSeriesArena.dll. The distribution is under dist/. Never install TestArena.dll.
 
-build.cmd checks complete report vectors, then loads the production and simulated DLLs with QPluginLoader. Only the simulated plugin is activated. A mock host uses the real upstream RGBController and RGBController_Virtual classes with a fake HID transport to exercise callbacks, frame suppression, failure recovery and teardown. No physical writes occur during tests. GitHub Actions runs this build and uploads the distribution on pushes, pull requests and manual runs.
+build.cmd checks complete report vectors, then loads the production and simulated DLLs with QPluginLoader. Only the simulated plugin is activated. A mock host uses the real upstream RGBController and RGBController_Virtual classes with a fake HID transport to exercise callbacks, frame suppression, failure recovery and teardown. No physical writes occur during tests. GitHub Actions tests both architectures and uploads the DLLs on pushes, pull requests and manual runs.
+
+### Windows x86
+
+Use an **x86 Native Tools** prompt with PowerShell 7 and the same Qt 6.8.3 host tools. From the repository root on main, run the following commands.
+
+```bat
+set "PATH=C:\Qt\6.8.3\msvc2022_64\bin;%PATH%"
+pwsh -NoProfile -File dependencies.ps1
+pwsh -NoProfile -File tools\build-x86.ps1
+```
+
+The script verifies the SHA-256 of the official OpenRGB 1.1 Windows 32-bit archive, generates x86 import libraries from its Qt exports and runs the tests with its Qt runtime. It uses the host kit for headers and moc. The output is `build/x86/OpenRGBSteelSeriesArena.dll`.
 
 ## License
 
