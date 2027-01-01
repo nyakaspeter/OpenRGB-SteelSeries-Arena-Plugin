@@ -28,7 +28,7 @@ OpenRGBPluginInfo Arena::GetPluginInfo()
     OpenRGBPluginInfo info{};
     info.Name        = "SteelSeries Arena";
     info.Description = "USB lighting for Arena 7 and Arena 9";
-    info.Version     = "0.5.1";
+    info.Version     = "1.0.0";
     info.Location    = OPENRGB_PLUGIN_LOCATION_SETTINGS;
     info.Label       = info.Name;
     return info;

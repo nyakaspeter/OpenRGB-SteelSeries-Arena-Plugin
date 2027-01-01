@@ -1,8 +1,14 @@
-# OpenRGB-SteelSeries-Arena-Plugin
+# SteelSeries Arena
 
-[Download the latest Windows x64 release](https://github.com/nyakaspeter/OpenRGB-SteelSeries-Arena-Plugin/releases/latest) · [Installation](#install) · [Build and test](#build-and-test)
+SteelSeries Arena adds the Arena 7 and Arena 9 speakers to OpenRGB. Control four RGB zones, choose onboard lighting effects, adjust the ten-band equalizer and set the lighting timeout over USB. SteelSeries GG is optional.
 
-Version 0.5.1 for **OpenRGB 1.1 Windows x64** (8e16de2, plugin API 5, Qt 6.8.3 MSVC). Targeted at the [official release](https://openrgb.org/releases.html) and Effects Plugin release 1.1. Other OpenRGB versions, Qt 5 builds, Linux and macOS are untested and unsupported. Install **OpenRGBSteelSeriesArena.dll** once. It detects Arena 7 (1038:1A00) and Arena 9 (1038:1A05) independently and creates a separate controller for each connected model.
+## Compatibility
+
+- Windows x64 with [OpenRGB 1.1](https://openrgb.org/releases.html) (8e16de2, Plugin API 5, Qt 6.8.3 MSVC)
+- OpenRGB Effects Plugin 1.1 for software effects
+- One Arena 7 (1038:1A00) and one Arena 9 (1038:1A05) per installation
+
+The Windows DLL cannot run on Linux, macOS, 32-bit OpenRGB or Qt 5. Other OpenRGB versions are untested.
 
 Arena 9 support has not been tested on physical hardware.
 
@@ -10,8 +16,8 @@ See [capture analysis](CAPTURES.md) for packet evidence, limitations and the onb
 
 ## Install
 
-1. When upgrading, remove OpenRGBArena7.dll and OpenRGBArena9.dll before installing the shared plugin. Extract the distribution ZIP. Open the unmodified OpenRGB 1.1 desktop app.
-2. In **Settings → Plugins → Install Plugin**, select OpenRGBSteelSeriesArena.dll and enable its SteelSeries Arena entry. Restart OpenRGB if prompted. The DLL is unsigned. Use only a build you trust.
+1. Download [OpenRGBSteelSeriesArena-Windows-x64-Qt6.dll](https://github.com/nyakaspeter/OpenRGB-SteelSeries-Arena-Plugin/releases/latest/download/OpenRGBSteelSeriesArena-Windows-x64-Qt6.dll) from the [latest release](https://github.com/nyakaspeter/OpenRGB-SteelSeries-Arena-Plugin/releases/latest). Remove any earlier Arena plugin DLLs before installing the new one.
+2. In OpenRGB, open **Settings → Plugins → Install Plugin**, select the downloaded DLL and enable **SteelSeries Arena**. Restart OpenRGB if prompted. The DLL is unsigned.
 3. Connect the speakers over USB. No GG, SDK server, extra HID DLL, driver replacement or helper program is required. Close any other app controlling the speaker lights during testing.
 4. In **Devices → SteelSeries Arena 7** or **SteelSeries Arena 9**, choose **Direct** and set brightness above zero. Select a zone and apply a color. **Off** blanks all four lights. Switch back to Direct to resume.
 5. For Effects, enable the matching [Effects Plugin](https://openrgb.org/plugins.html), select the four Arena zones and start the desired effect. Stop competing effects before manual control. Include the corresponding Arena plugin when saving a startup profile. Its profile data restores mode, brightness and colors even when the profile loads before USB detection.

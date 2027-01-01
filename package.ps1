@@ -14,6 +14,6 @@ $hid = Get-ChildItem deps/hidapi/windows/*.c,deps/hidapi/windows/*.h,deps/hidapi
        ForEach-Object { Resolve-Path -Relative $_.FullName }
 tar.exe -a -cf dist/source.zip @project @rgb @hid
 if ($LASTEXITCODE) { throw 'Source archive failed' }
-tar.exe -a -cf dist/openrgb-steelseries-arena-0.5.1-OpenRGB-1.1-win64.zip LICENSE HIDAPI-LICENSE.txt README.md CAPTURES.md -C dist OpenRGBSteelSeriesArena.dll source.zip
+tar.exe -a -cf dist/openrgb-steelseries-arena-1.0.0-OpenRGB-1.1-win64.zip LICENSE HIDAPI-LICENSE.txt README.md CAPTURES.md -C dist OpenRGBSteelSeriesArena.dll source.zip
 if ($LASTEXITCODE) { throw 'Distribution archive failed' }
 Get-FileHash dist/*.dll,dist/*.zip -Algorithm SHA256

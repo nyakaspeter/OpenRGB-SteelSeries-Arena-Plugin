@@ -1,6 +1,6 @@
 {
     "Id": "org.openrgb.plugins.arena",
     "Name": "SteelSeries Arena",
-    "VersionStr": "0.5.1",
+    "VersionStr": "1.0.0",
     "OpenRGBPluginAPIVersion": 5
 }
